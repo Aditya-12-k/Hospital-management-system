@@ -1,0 +1,27 @@
+.modal-overlay {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: var(--overlay); backdrop-filter: blur(4px);
+  display: flex; justify-content: center; align-items: center;
+  z-index: 1000; padding: 20px;
+}
+.modal-content {
+  background: var(--card-bg); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg); max-height: 90vh; overflow-y: auto;
+  animation: modalIn 0.25s ease;
+}
+@keyframes modalIn { from { opacity: 0; transform: scale(0.95) translateY(-10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+.modal-small { width: 420px; }
+.modal-medium { width: 620px; }
+.modal-large { width: 820px; }
+.modal-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 22px 28px; border-bottom: 1px solid var(--border-light);
+}
+.modal-header h3 { font-size: 18px; color: var(--text); font-weight: 700; }
+.modal-close {
+  width: 34px; height: 34px; border-radius: 8px; border: none;
+  background: var(--border-light); color: var(--text-muted); cursor: pointer;
+  display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+}
+.modal-close:hover { background: #fee2e2; color: #e53e3e; }
+.modal-body { padding: 24px 28px; }

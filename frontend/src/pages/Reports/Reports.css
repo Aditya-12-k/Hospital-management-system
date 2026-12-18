@@ -1,0 +1,35 @@
+.report-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.rp-stat { background: var(--card-bg); border-radius: 12px; padding: 20px; display: flex; align-items: center; gap: 14px; box-shadow: var(--shadow); transition: transform 0.2s; }
+.rp-stat:hover { transform: translateY(-2px); }
+.rp-icon { font-size: 28px; color: var(--primary); flex-shrink: 0; }
+.rp-val { font-size: 22px; font-weight: 800; color: var(--text); }
+.rp-label { font-size: 10px; color: var(--text-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 1px; }
+
+.report-controls {
+  background: var(--card-bg); border-radius: var(--radius); padding: 24px;
+  box-shadow: var(--shadow); display: flex; flex-wrap: wrap; gap: 16px;
+  align-items: flex-end; margin-bottom: 24px;
+}
+.ctrl-group { display: flex; flex-direction: column; gap: 6px; }
+.ctrl-group label { font-size: 10px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+.ctrl-group select, .ctrl-group input {
+  padding: 10px 14px; border: 2px solid var(--input-border); border-radius: 8px;
+  font-size: 14px; min-width: 180px; outline: none; background: var(--input-bg); color: var(--text);
+}
+.ctrl-group select:focus, .ctrl-group input:focus { border-color: var(--primary); }
+.ctrl-actions { display: flex; gap: 8px; align-items: center; margin-top: 18px; flex-wrap: wrap; }
+
+.report-result { background: var(--card-bg); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
+.report-result-head {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--border-light);
+}
+.report-result-head h3 { font-size: 16px; color: var(--text); font-weight: 700; }
+.report-result-head span { font-size: 13px; color: var(--text-muted); font-weight: 600; }
+
+@media print {
+  .report-controls, .report-stats, .page-title, .sidebar, .navbar, .toast-container { display: none !important; }
+  .report-result { box-shadow: none; padding: 0; }
+  .main-content { margin-left: 0 !important; }
+}
+@media (max-width: 768px) { .report-controls { flex-direction: column; } .ctrl-group select, .ctrl-group input { min-width: 100%; } }

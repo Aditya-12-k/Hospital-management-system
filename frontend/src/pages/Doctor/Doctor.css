@@ -1,0 +1,164 @@
+.doctor-page .page-title {
+  margin-bottom: 24px;
+}
+
+.doctor-page .page-title h1 {
+  font-size: 26px;
+  color: #2d3748;
+  font-weight: 800;
+}
+
+.doc-profile-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.slots-display {
+  margin-top: 20px;
+}
+
+.slots-display h4 {
+  font-size: 14px;
+  color: #4a5568;
+  margin-bottom: 10px;
+}
+
+.slot-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.slot-tag {
+  padding: 6px 16px;
+  background: #ebf8ff;
+  color: #2b6cb0;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.slots-section {
+  margin: 18px 0;
+}
+
+.slots-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.slots-head label {
+  font-weight: 700;
+  color: #4a5568;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.slot-form-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+  align-items: center;
+}
+
+.slot-form-row select,
+.slot-form-row input {
+  padding: 8px 10px;
+  border: 2px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 13px;
+  flex: 1;
+}
+
+.apt-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.apt-row-card {
+  padding: 18px;
+  border: 1px solid #edf2f7;
+  border-radius: 12px;
+  transition: box-shadow 0.2s;
+}
+
+.apt-row-card:hover {
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.border-pending {
+  border-left: 4px solid #ecc94b;
+}
+
+.border-approved {
+  border-left: 4px solid #4299e1;
+}
+
+.border-completed {
+  border-left: 4px solid #48bb78;
+}
+
+.border-cancelled {
+  border-left: 4px solid #fc8181;
+}
+
+.apt-info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.apt-info-row strong {
+  font-size: 15px;
+  color: #2d3748;
+}
+
+.apt-meta {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 13px;
+  color: #718096;
+  flex-wrap: wrap;
+}
+
+.apt-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px solid #edf2f7;
+}
+
+.bill-badge {
+  padding: 4px 12px;
+  background: #f0fff4;
+  color: #276749;
+  border-radius: 50px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .slot-form-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .apt-info-row {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .apt-actions {
+    justify-content: flex-start;
+  }
+}

@@ -1,0 +1,388 @@
+/* Calendar */
+.cal-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  margin-bottom: 22px;
+}
+
+.cal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.cal-nav-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 2px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.cal-nav-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: rgba(102, 126, 234, 0.05);
+}
+
+.cal-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cal-title h3 {
+  font-size: 18px;
+  color: var(--text);
+  font-weight: 700;
+  margin: 0;
+  border: none;
+  padding: 0;
+}
+
+.cal-today-btn {
+  padding: 4px 12px;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cal-today-btn:hover {
+  opacity: 0.85;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.cal-hdr {
+  padding: 8px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.cal-cell {
+  min-height: 60px;
+  padding: 6px;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.2s;
+  cursor: default;
+}
+
+.cal-cell:hover:not(.empty) {
+  background: var(--border-light);
+}
+
+.cal-cell.empty {
+  border-color: transparent;
+  min-height: auto;
+}
+
+.cal-cell.today {
+  background: #ebf8ff;
+  border-color: #4299e1;
+  box-shadow: inset 0 0 0 1px #4299e1;
+}
+
+[data-theme="dark"] .cal-cell.today {
+  background: #1a365d;
+  border-color: #4299e1;
+}
+
+.cal-cell.has-apts {
+  background: rgba(102, 126, 234, 0.04);
+}
+
+.cal-day {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.cal-dots {
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.cal-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-size: 9px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.dot-pending {
+  background: #ecc94b;
+  color: #744210;
+}
+
+.dot-approved {
+  background: #4299e1;
+}
+
+.dot-completed {
+  background: #48bb78;
+}
+
+.dot-other {
+  background: #a0aec0;
+}
+
+/* Legend */
+.cal-legend {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-light);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* Appointment List */
+.apt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.apt-card {
+  padding: 20px;
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  transition: all 0.2s;
+  background: var(--card-bg);
+}
+
+.apt-card:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.border-pending {
+  border-left: 4px solid #ecc94b;
+}
+
+.border-approved {
+  border-left: 4px solid #4299e1;
+}
+
+.border-completed {
+  border-left: 4px solid #48bb78;
+}
+
+.border-cancelled {
+  border-left: 4px solid #fc8181;
+}
+
+.border-rescheduled {
+  border-left: 4px solid #b794f4;
+}
+
+.apt-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.apt-card-top h4 {
+  font-size: 15px;
+  color: var(--text);
+}
+
+.apt-card-mid {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.apt-card-mid span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.apt-reason {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.apt-card-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-light);
+  margin-top: 10px;
+}
+
+.reschedule-info {
+  font-size: 12px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  font-style: italic;
+}
+
+.reschedule-current {
+  padding: 14px;
+  background: var(--border-light);
+  border-radius: 8px;
+  margin-bottom: 18px;
+  border-left: 3px solid var(--primary);
+}
+
+.reschedule-current p {
+  margin-bottom: 2px;
+  font-size: 14px;
+  color: var(--text);
+}
+
+/* Time slot grid */
+.time-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: 8px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 4px;
+}
+
+.time-slot-btn {
+  padding: 10px 8px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  background: var(--card-bg);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s;
+  text-align: center;
+}
+
+.time-slot-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: rgba(102, 126, 234, 0.05);
+}
+
+.time-slot-btn.selected {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+  transform: scale(1.02);
+}
+
+.bill-auto-badge {
+  padding: 4px 12px;
+  background: #f0fff4;
+  color: #276749;
+  border-radius: 50px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+[data-theme="dark"] .bill-auto-badge {
+  background: #1c4532;
+  color: #68d391;
+}
+
+@media (max-width: 768px) {
+  .cal-cell {
+    min-height: 42px;
+    padding: 3px;
+  }
+
+  .cal-day {
+    font-size: 11px;
+  }
+
+  .cal-dot {
+    width: 14px;
+    height: 14px;
+    font-size: 8px;
+  }
+
+  .cal-legend {
+    gap: 10px;
+    font-size: 10px;
+    flex-wrap: wrap;
+  }
+
+  .time-slot-grid {
+    grid-template-columns: repeat(auto-fill, minmax(65px, 1fr));
+  }
+
+  .cal-header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .apt-card-top {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .apt-card-mid {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
